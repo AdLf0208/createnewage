@@ -1,0 +1,14 @@
+[package]
+# Create New Age 0.1.0 — clean-room rewrite of the copper wire family mechanics.
+# Upstream Create: New Age 1.2.0 is BSD-3-Clause (mods.toml + upstream LICENSE);
+# every asset here is regenerated (tools/gen_assets.py).
+name = "createnewage"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+publish = false
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+# R9: this is the only dependency; no [workspace], no build script, no packed Cargo.lock.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }

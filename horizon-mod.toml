@@ -1,0 +1,19 @@
+id = "createnewage"
+name = "Create New Age"
+version = "0.1.0"
+description = """Create New Age for Horizon — a clean-room rewrite of the electricity add-on's
+wire content. First slice: the standalone copper wire family. `copper_wire_block` is a
+placeable block crafted 2x2 from four `copper_wire` items (and uncrafts back to four) with
+vanilla recipes; its wiring/energy behaviour is blocked on the parent Create port
+(create_reborn) surface. All textures, models and lang are regenerated procedurally from
+this port's own generator; zero bytes come from the upstream jar (upstream is BSD-3-Clause,
+which permits carrying assets, but this port regenerates them anyway)."""
+authors = ["AdLf0208"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

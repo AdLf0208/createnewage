@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "WW", "WW" ],
+  "key": { "W": "createnewage:copper_wire" },
+  "result": { "id": "createnewage:copper_wire_block", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

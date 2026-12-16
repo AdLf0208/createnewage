@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ "createnewage:copper_wire_block" ],
+  "result": { "id": "createnewage:copper_wire", "count": 4 },
+  "category": "misc",
+  "group": ""
+}

@@ -1,0 +1,5 @@
+{
+  "icon": "createnewage:copper_wire_block",
+  "items": [ "createnewage:copper_wire_block", "createnewage:copper_wire" ],
+  "title": "itemGroup.createnewage.main"
+}
