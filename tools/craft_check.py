@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Craft the Create New Age slice-1 copper wire recipes in a real crafting table.
+"""Craft the Create New Age recipes in a real crafting table.
 
 Called by tools/e2e.sh with the open game's control socket and the table's
 coordinates. Uses the harness crafting grid (`ctl screen`: slots 100-108
@@ -10,7 +10,11 @@ row-major, result 200) and asserts, with parsed replies:
    reaches the inventory with the four wires consumed;
 2. three wires only -> empty result (the shaped pattern needs all four cells);
 3. one `createnewage:copper_wire_block` -> four `createnewage:copper_wire`
-   (upstream shapeless reverse `recipe/shapeless/copper_wire.json`).
+   (upstream shapeless reverse `recipe/shapeless/copper_wire.json`);
+4. eight `minecraft:iron_nugget` around one `minecraft:redstone_block` ->
+   two `createnewage:redstone_magnet` (upstream
+   `recipe/shaped/redstone_magnet.json`), with the ingredients consumed;
+5. seven nuggets only -> empty result (the 3x3 magnet pattern is exact).
 
 With SELFTEST=1 in the environment, case 1 is inverted (it expects an empty
 result) so the caller must fail naming the observed result.
@@ -23,7 +27,13 @@ import sys
 SELFTEST = os.environ.get("SELFTEST", "0") == "1"
 WIRE = "createnewage:copper_wire"
 BLOCK = "createnewage:copper_wire_block"
+MAGNET = "createnewage:redstone_magnet"
+NUGGET = "minecraft:iron_nugget"
+REDSTONE_BLOCK = "minecraft:redstone_block"
 GRID_2X2 = [100, 101, 103, 104]
+# The 3x3 grid is row-major 100..108; the magnet pattern is NNN/NRN/NNN.
+MAGNET_NUGGET_SLOTS = [100, 101, 102, 103, 105, 106, 107, 108]
+MAGNET_CENTRE = 104
 
 
 def main():
@@ -96,7 +106,7 @@ def main():
     if SELFTEST:
         if got is not None:
             print(
-                f"FAIL: SELFTEST inverted craft assertion: expected empty result, "
+                f"FAIL: SELFTEST inverted craft assertion (selftest, must fail): expected empty result, "
                 f"observed {got.get('count')} {got.get('item')} (copper_wire_block craft happened)",
                 file=sys.stderr,
             )
@@ -133,13 +143,49 @@ def main():
     if not got or got.get("item") != WIRE or got.get("count") != 4:
         failures.append(f"1 copper_wire_block did not uncraft to 4 copper_wire, got {got}")
 
+    # 4. Eight nuggets around a redstone block make two redstone magnets.
+    setup([(NUGGET, 8), (REDSTONE_BLOCK, 1)])
+    place(NUGGET, [str(s) for s in MAGNET_NUGGET_SLOTS])
+    place(REDSTONE_BLOCK, [str(MAGNET_CENTRE)])
+    got = result()
+    print("8 iron_nugget + 1 redstone_block ->", json.dumps(got))
+    if not got or got.get("item") != MAGNET or got.get("count") != 2:
+        failures.append(f"magnet recipe did not craft 2 {MAGNET}, got {got}")
+    else:
+        run("click-slot", "200")
+        wait(5)
+        run("click-slot", "9")
+        wait(3)
+        counts = run("inventory")["counts"]
+        made = counts.get(MAGNET, 0)
+        nuggets = counts.get(NUGGET, 0)
+        redstone = counts.get(REDSTONE_BLOCK, 0)
+        print(f"after take: redstone_magnet={made} iron_nugget={nuggets} redstone_block={redstone}")
+        if made != 2 or nuggets != 0 or redstone != 0:
+            failures.append(
+                f"magnet craft in inventory={made} (want 2), nuggets left={nuggets} (want 0), "
+                f"redstone blocks left={redstone} (want 0)"
+            )
+
+    # 5. One missing nugget: empty result control for the exact 3x3 pattern.
+    setup([(NUGGET, 7), (REDSTONE_BLOCK, 1)])
+    place(NUGGET, [str(s) for s in MAGNET_NUGGET_SLOTS[:7]])
+    place(REDSTONE_BLOCK, [str(MAGNET_CENTRE)])
+    got = result()
+    print("7 iron_nugget + 1 redstone_block ->", json.dumps(got))
+    if got is not None:
+        failures.append(f"an incomplete magnet pattern crafted {got['item']} x{got['count']}, want empty")
+
     run("close")
     wait(3)
     if failures:
         for failure in failures:
             print(f"FAIL: {failure}", file=sys.stderr)
         raise SystemExit(1)
-    print("recipe PASS: 4 wires -> 1 block (consumed), 3 wires empty, 1 block -> 4 wires")
+    print(
+        "recipe PASS: 4 wires -> 1 block (consumed), 3 wires empty, 1 block -> 4 wires, "
+        "8 nuggets + block -> 2 magnets (consumed), 7 nuggets empty"
+    )
 
 
 if __name__ == "__main__":

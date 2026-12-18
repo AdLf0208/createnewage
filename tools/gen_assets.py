@@ -32,6 +32,10 @@ COPPER = (181, 107, 70, 255)
 COPPER_DARK = (140, 78, 48, 255)
 COPPER_LIGHT = (210, 140, 95, 255)
 WIRE_SHINE = (232, 170, 120, 255)
+MAGNET_BASE = (92, 92, 100, 255)
+MAGNET_DARK = (58, 58, 64, 255)
+MAGNET_RED = (176, 42, 38, 255)
+MAGNET_RED_LIGHT = (222, 74, 60, 255)
 
 
 def blank(color):
@@ -62,6 +66,21 @@ def wire_item():
     return px
 
 
+def magnet_face():
+    px = blank(MAGNET_BASE)
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15) or y in (0, 15):
+                px[y][x] = MAGNET_DARK
+            elif 4 <= y <= 11 and x in (4, 5, 10, 11):
+                px[y][x] = MAGNET_RED
+            elif y in (10, 11) and 4 <= x <= 11:
+                px[y][x] = MAGNET_RED_LIGHT
+            elif 5 <= y <= 8 and 6 <= x <= 9:
+                px[y][x] = MAGNET_DARK
+    return px
+
+
 def icon_pixels(size=64):
     px = [[(0, 0, 0, 0)] * size for _ in range(size)]
     for y in range(size):
@@ -89,9 +108,14 @@ def generated_files():
 
     put("textures/block/copper_wire_block.png", png_rgba(16, 16, wire_block_face()))
     put("textures/item/copper_wire.png", png_rgba(16, 16, wire_item()))
+    put("textures/block/redstone_magnet.png", png_rgba(16, 16, magnet_face()))
 
     put("models/block/copper_wire_block.json", {
         "textures": {"all": "createnewage:block/copper_wire_block"},
+        "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": all_faces("all")}],
+    })
+    put("models/block/redstone_magnet.json", {
+        "textures": {"all": "createnewage:block/redstone_magnet"},
         "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": all_faces("all")}],
     })
     put("models/item/copper_wire.json", {
@@ -101,14 +125,21 @@ def generated_files():
     put("blockstates/copper_wire_block.json", {
         "variants": {"": {"model": "createnewage:block/copper_wire_block"}}
     })
+    put("blockstates/redstone_magnet.json", {
+        "variants": {"": {"model": "createnewage:block/redstone_magnet"}}
+    })
     put("items/copper_wire_block.json", {
         "model": {"type": "minecraft:model", "model": "createnewage:block/copper_wire_block"}
+    })
+    put("items/redstone_magnet.json", {
+        "model": {"type": "minecraft:model", "model": "createnewage:block/redstone_magnet"}
     })
     put("items/copper_wire.json", {
         "model": {"type": "minecraft:model", "model": "createnewage:item/copper_wire"}
     })
     put("lang/en_us.json", {
         "block.createnewage.copper_wire_block": "Copper Wire Block",
+        "block.createnewage.redstone_magnet": "Redstone Magnet",
         "item.createnewage.copper_wire": "Copper Wire",
         "itemGroup.createnewage.main": "Create New Age",
     })

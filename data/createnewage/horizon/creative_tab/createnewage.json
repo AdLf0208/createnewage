@@ -1,5 +1,5 @@
 {
   "icon": "createnewage:copper_wire_block",
-  "items": [ "createnewage:copper_wire_block", "createnewage:copper_wire" ],
+  "items": [ "createnewage:copper_wire_block", "createnewage:copper_wire", "createnewage:redstone_magnet" ],
   "title": "itemGroup.createnewage.main"
 }

@@ -1,5 +1,6 @@
 {
   "block.createnewage.copper_wire_block": "Copper Wire Block",
+  "block.createnewage.redstone_magnet": "Redstone Magnet",
   "item.createnewage.copper_wire": "Copper Wire",
   "itemGroup.createnewage.main": "Create New Age"
 }

@@ -1,13 +1,15 @@
 id = "createnewage"
 name = "Create New Age"
-version = "0.1.0"
+version = "0.1.1"
 description = """Create New Age for Horizon — a clean-room rewrite of the electricity add-on's
-wire content. First slice: the standalone copper wire family. `copper_wire_block` is a
-placeable block crafted 2x2 from four `copper_wire` items (and uncrafts back to four) with
-vanilla recipes; its wiring/energy behaviour is blocked on the parent Create port
-(create_reborn) surface. All textures, models and lang are regenerated procedurally from
-this port's own generator; zero bytes come from the upstream jar (upstream is BSD-3-Clause,
-which permits carrying assets, but this port regenerates them anyway)."""
+content. Slices so far: the standalone copper wire family and the redstone magnet family.
+`copper_wire_block` is a placeable block crafted 2x2 from four `copper_wire` items (and
+uncrafts back to four); `redstone_magnet` is crafted from eight iron nuggets around a
+redstone block and carries magnetic force 2 for the generator coil. Wiring/energy
+behaviour is blocked on the parent Create port (create_reborn) surface. All textures,
+models and lang are regenerated procedurally from this port's own generator; zero bytes
+come from the upstream jar (upstream is BSD-3-Clause, which permits carrying assets, but
+this port regenerates them anyway)."""
 authors = ["AdLf0208"]
 api = "0.2"
 side = "both"
