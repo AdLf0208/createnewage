@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "facing=down,mode=inert": {
+      "model": "createnewage:block/electrical_connector",
+      "x": 180
+    },
+    "facing=down,mode=pull": {
+      "model": "createnewage:block/electrical_connector_pull",
+      "x": 180
+    },
+    "facing=up,mode=inert": {
+      "model": "createnewage:block/electrical_connector"
+    },
+    "facing=up,mode=pull": {
+      "model": "createnewage:block/electrical_connector_pull"
+    },
+    "facing=north,mode=inert": {
+      "model": "createnewage:block/electrical_connector",
+      "x": 90
+    },
+    "facing=north,mode=pull": {
+      "model": "createnewage:block/electrical_connector_pull",
+      "x": 90
+    },
+    "facing=south,mode=inert": {
+      "model": "createnewage:block/electrical_connector",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,mode=pull": {
+      "model": "createnewage:block/electrical_connector_pull",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east,mode=inert": {
+      "model": "createnewage:block/electrical_connector",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,mode=pull": {
+      "model": "createnewage:block/electrical_connector_pull",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,mode=inert": {
+      "model": "createnewage:block/electrical_connector",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,mode=pull": {
+      "model": "createnewage:block/electrical_connector_pull",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

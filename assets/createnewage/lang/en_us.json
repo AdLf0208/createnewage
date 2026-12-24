@@ -1,5 +1,16 @@
 {
   "block.createnewage.copper_wire_block": "Copper Wire Block",
+  "block.createnewage.redstone_magnet": "Redstone Magnet",
+  "block.createnewage.electrical_connector": "Electrical Connector",
+  "block.createnewage.carbon_brushes": "Carbon Brushes",
+  "block.createnewage.basic_energiser": "Basic Energiser",
+  "block.createnewage.magnetite_block": "Magnetite Block",
+  "block.createnewage.layered_magnet": "Layered Magnet",
+  "block.createnewage.fluxuated_magnetite": "Fluxuated Magnetite",
+  "block.createnewage.netherite_magnet": "Netherite Magnet",
+  "block.createnewage.thorium_ore": "Thorium Ore",
+  "block.createnewage.basic_motor": "Basic Motor",
   "item.createnewage.copper_wire": "Copper Wire",
+  "item.createnewage.thorium": "Thorium",
   "itemGroup.createnewage.main": "Create New Age"
 }

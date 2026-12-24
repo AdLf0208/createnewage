@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [ { "type": "minecraft:item", "name": "createnewage:netherite_magnet" } ],
+      "condition": { "type": "minecraft:survives_explosion" }
+    }
+  ],
+  "random_sequence": "createnewage:blocks/netherite_magnet"
+}

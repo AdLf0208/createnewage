@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "MCS",
+    "NNN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "M": "createnewage:magnetite_block",
+    "C": "create_reborn:andesite_casing",
+    "S": "create_reborn:shaft"
+  },
+  "result": {
+    "id": "createnewage:basic_motor",
+    "count": 1
+  },
+  "category": "misc",
+  "group": ""
+}
