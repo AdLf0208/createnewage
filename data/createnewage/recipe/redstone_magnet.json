@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "NNN", "NRN", "NNN" ],
+  "key": {
+    "N": "#c:nuggets/iron",
+    "R": "#c:storage_blocks/redstone"
+  },
+  "result": { "id": "createnewage:redstone_magnet", "count": 2 },
+  "category": "misc",
+  "group": ""
+}

@@ -1,5 +1,5 @@
 {
   "icon": "createnewage:copper_wire_block",
-  "items": [ "createnewage:copper_wire_block", "createnewage:copper_wire" ],
+  "items": [ "createnewage:copper_wire_block", "createnewage:copper_wire", "createnewage:redstone_magnet", "createnewage:electrical_connector", "createnewage:carbon_brushes", "createnewage:basic_energiser", "createnewage:magnetite_block", "createnewage:thorium_ore", "createnewage:thorium", "createnewage:layered_magnet", "createnewage:fluxuated_magnetite", "createnewage:netherite_magnet", "createnewage:basic_motor" ],
   "title": "itemGroup.createnewage.main"
 }

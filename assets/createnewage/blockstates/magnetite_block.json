@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "createnewage:block/magnetite_block"
+    }
+  }
+}

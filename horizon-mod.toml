@@ -1,19 +1,32 @@
 id = "createnewage"
 name = "Create New Age"
-version = "0.1.0"
+version = "0.1.8"
 description = """Create New Age for Horizon — a clean-room rewrite of the electricity add-on's
-wire content. First slice: the standalone copper wire family. `copper_wire_block` is a
-placeable block crafted 2x2 from four `copper_wire` items (and uncrafts back to four) with
-vanilla recipes; its wiring/energy behaviour is blocked on the parent Create port
-(create_reborn) surface. All textures, models and lang are regenerated procedurally from
-this port's own generator; zero bytes come from the upstream jar (upstream is BSD-3-Clause,
-which permits carrying assets, but this port regenerates them anyway)."""
+content. Slices so far: the standalone copper wire family, the redstone magnet family, the
+wire block's upstream tool tags and recipe-unlock advancements, the electrical connector,
+the block halves of the carbon brushes and the basic energiser, the magnetite block and the
+thorium ore with the thorium item it drops, the remaining magnets, and `basic_motor` (the
+NNN/MCS/NNN recipe from six iron nuggets, `magnetite_block`, `create_reborn:andesite_casing`
+and `create_reborn:shaft`, its facing state on the end_rod template with axis shapes,
+self-drop loot, `#minecraft:mineable/pickaxe` and its recipe advancement). 0.1.8 makes
+`basic_motor` a kinetic source on the pin's `horizon:kinetic` capability: its block entity
+answers a shaft along its facing axis generating the default 16 rpm at 32 SU stress
+capacity while its FE buffer holds energy, with `/createnewage motor charge` and
+`/createnewage motor readout` harness commands; the variant's capacity/speed/stress numbers
+and the FE-per-tick rule are pinned in `src/runtime.rs`. The magnetite's and the
+thorium ore's world generation is blocked on Create's own placement filter
+(`create:config_filter`), and the parent's own kinetic network
+(`create_reborn:kinetic_network_join`) is still unreachable from a foreign mod, so the
+brushes' and energiser's kinetic/energy behaviour stays blocked. All textures, models and
+lang are regenerated procedurally from this port's own generator; zero bytes come from the
+upstream jar (upstream is BSD-3-Clause, which permits carrying assets, but this port
+regenerates them anyway)."""
 authors = ["AdLf0208"]
 api = "0.2"
 side = "both"
 capabilities = ["registries"]
 
 [native]
-game = "26.3"
-horizon = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
-mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

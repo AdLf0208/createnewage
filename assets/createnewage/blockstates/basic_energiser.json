@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createnewage:block/basic_energiser"
+    },
+    "facing=south": {
+      "model": "createnewage:block/basic_energiser",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "createnewage:block/basic_energiser",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "createnewage:block/basic_energiser",
+      "y": 270
+    }
+  }
+}

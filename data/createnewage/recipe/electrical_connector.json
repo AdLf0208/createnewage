@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AC",
+    "CA",
+    "AC"
+  ],
+  "key": {
+    "A": "create_reborn:andesite_alloy",
+    "C": "#c:nuggets/copper"
+  },
+  "result": {
+    "id": "createnewage:electrical_connector",
+    "count": 2
+  },
+  "category": "misc",
+  "group": ""
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "create_reborn:andesite_casing",
+    "minecraft:lightning_rod"
+  ],
+  "result": {
+    "id": "createnewage:basic_energiser",
+    "count": 1
+  },
+  "category": "misc",
+  "group": ""
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "CSC",
+    "AAA"
+  ],
+  "key": {
+    "A": "create_reborn:andesite_alloy",
+    "C": "minecraft:coal",
+    "S": "create_reborn:shaft"
+  },
+  "result": {
+    "id": "createnewage:carbon_brushes",
+    "count": 1
+  },
+  "category": "misc",
+  "group": ""
+}

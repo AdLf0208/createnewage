@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "createnewage:redstone_magnet",
+    "createnewage:copper_wire_block",
+    "createnewage:electrical_connector",
+    "createnewage:carbon_brushes",
+    "createnewage:basic_energiser",
+    "createnewage:magnetite_block",
+    "createnewage:thorium_ore",
+    "createnewage:basic_motor",
+    "createnewage:layered_magnet",
+    "createnewage:fluxuated_magnetite",
+    "createnewage:netherite_magnet"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "template": "minecraft:white_glazed_terracotta",
+  "properties": {
+    "hardness": 2.5,
+    "explosion_resistance": 1.0,
+    "light": 0,
+    "occludes": false,
+    "requires_tool": false,
+    "sounds": "minecraft:stone"
+  },
+  "default_state": {
+    "facing": "north"
+  },
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "north": [
+        [0.0625, 0.0, 0.0625, 0.9375, 1.0, 0.9375]
+      ],
+      "south": [
+        [0.0625, 0.0, 0.0625, 0.9375, 1.0, 0.9375]
+      ],
+      "east": [
+        [0.0625, 0.0, 0.0625, 0.9375, 1.0, 0.9375]
+      ],
+      "west": [
+        [0.0625, 0.0, 0.0625, 0.9375, 1.0, 0.9375]
+      ]
+    }
+  },
+  "item": true
+}

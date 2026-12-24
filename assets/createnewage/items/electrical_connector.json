@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "createnewage:block/electrical_connector"
+  }
+}
